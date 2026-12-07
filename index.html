@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b11" />
+  <meta name="description" content="Discover music by mood and genre, import/export playlists from Spotify & YouTube Music, and stream ad-free." />
+  <title>Mood to Music — Ad-Free Discovery & InnerTube Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Mood to Music home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">mood<span>to</span>music</span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon" data-icon="home"></span>Home</button>
+        <button class="nav-item" data-page="discover"><span class="nav-icon" data-icon="sparkles"></span>Discover<span class="nav-dot"></span></button>
+        <button class="nav-item" data-page="search"><span class="nav-icon" data-icon="search"></span>Search</button>
+        <button class="nav-item" data-page="moods"><span class="nav-icon" data-icon="heart"></span>Moods</button>
+        <button class="nav-item" data-page="genres"><span class="nav-icon" data-icon="disc"></span>Genres</button>
+        <button class="nav-item" data-page="library"><span class="nav-icon" data-icon="library"></span>Your Library</button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="side-label side-label-row">
+        YOUR PLAYLISTS
+        <span style="display:flex;gap:4px">
+          <button id="import-playlist-side" class="tiny-plus" aria-label="Import playlist" title="Import from Spotify / YT Music / File">↓</button>
+          <button id="create-playlist-side" class="tiny-plus" aria-label="Create playlist" title="Create new playlist">+</button>
+        </span>
+      </div>
+      <div class="pinned-playlists">
+        <button class="playlist-link liked-playlist-link" id="sidebar-liked-btn" type="button">
+          <span class="liked-heart-badge">♥</span>
+          <span>Liked Songs</span>
+          <small id="sidebar-liked-count" class="side-count-pill">0</small>
+        </button>
+      </div>
+      <div id="sidebar-playlists" class="playlist-nav"><div class="empty-side">Create custom playlists with +.</div></div>
+      <div class="sidebar-bottom">
+        <div class="provider-mini"><span class="provider-pulse"></span><span id="provider-label">Connecting InnerTube…</span></div>
+        <button type="button" class="profile-row profile-switcher-trigger" id="sidebar-profile-btn" title="Switch or manage local profile">
+          <div class="profile-avatar" id="sidebar-profile-avatar">M</div>
+          <div style="text-align:left"><strong id="sidebar-profile-name">Music explorer</strong><small id="sidebar-profile-sub">Local Profile · Switch</small></div>
+          <span class="profile-more">⇄</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-controls">
+          <button class="circle-icon" id="back-button" aria-label="Go back" title="Back"><span data-icon="chevron-left"></span></button>
+          <button class="circle-icon" id="forward-button" aria-label="Go forward" title="Forward"><span data-icon="chevron-right"></span></button>
+        </div>
+        <label class="global-search">
+          <span data-icon="search"></span>
+          <input id="global-search-input" type="search" placeholder="Search any song, artist, album, or genre…" autocomplete="off" />
+          <kbd>Ctrl K</kbd>
+        </label>
+        <div class="topbar-right">
+          <label class="region-picker" title="Discover music from anywhere">
+            <span data-icon="globe"></span>
+            <select id="region-select" aria-label="Discovery region">
+              <option value="ID">Indonesia</option>
+              <option value="US">Global / US</option>
+              <option value="JP">Japan</option>
+              <option value="KR">South Korea</option>
+              <option value="GB">United Kingdom</option>
+              <option value="BR">Brazil</option>
+              <option value="DE">Germany</option>
+            </select>
+          </label>
+          <span class="no-ads-tag" id="ad-free-badge" title="Direct audio stream via InnerTube — no video ads & background playback supported."><span></span> Ad-Free Audio</span>
+          <button class="avatar-small" id="topbar-profile-btn" title="Switch local profile / Backup">M</button>
+        </div>
+      </header>
+
+      <section id="page-home" class="page active-page">
+        <div class="greeting-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL SOUNDSPACE</div>
+            <h1>Find your <em>frequency.</em></h1>
+            <p class="subheading">Stream music from anywhere — free, ad-free, and tuned to your mood or genre.</p>
+          </div>
+          <div class="greeting-date" id="greeting-date"></div>
+        </div>
+        <section class="hero-banner">
+          <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+          <div class="hero-content">
+            <div class="hero-kicker"><span class="hero-kicker-dot"></span> INNERTUBE AD-FREE ENGINE</div>
+            <h2>Let your mood<br/>pick the <span>music.</span></h2>
+            <p>Search millions of songs worldwide, import playlists from Spotify or YouTube Music, and stream with zero ads.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="primary-button" data-go="moods">Explore moods <span data-icon="arrow-up-right"></span></button>
+              <button class="light-button" data-go="genres">Browse genres <span data-icon="disc"></span></button>
+              <button class="light-button" id="hero-import-btn">Import playlist ↓</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="vinyl-disc"><div class="vinyl-groove"></div><div class="vinyl-center"><span>m2m</span></div></div>
+            <div class="float-note note-a">♪</div><div class="float-note note-b">♫</div>
+            <div class="hero-caption">SOUND IS A FEELING <span>— 001</span></div>
+          </div>
+        </section>
+        <section class="section-block mood-quick-block">
+          <div class="section-heading">
+            <div><div class="eyebrow">START WITH A FEELING</div><h2>What's your mood today?</h2><p class="section-desc">Pilih perasaanmu, temukan musik yang seirama.</p></div>
+            <button class="text-link" data-go="moods">All moods <span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="mood-quick-grid" id="home-mood-grid"></div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow" id="home-popular-eyebrow">TRENDING IN INDONESIA</div><h2>Popular right now</h2><p class="section-desc">Top charting tracks streaming ad-free.</p></div>
+            <button class="text-link" data-go="discover">Explore more <span data-icon="arrow-right"></span></button>
+          </div>
+          <div id="home-popular" class="track-grid"><div class="loading-state"><span class="loader"></span>Finding your next favorite…</div></div>
+        </section>
+      </section>
+
+      <section id="page-discover" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">DISCOVER FROM ANYWHERE</div>
+          <h1>Discover <em>music.</em></h1>
+          <p class="subheading">Fresh drops, global charts, genre spotlights, and endless radio mixes.</p>
+        </div>
+        <div class="discover-feature">
+          <div>
+            <span class="feature-label">WORLDWIDE DISCOVERY · AD-FREE</span>
+            <h2>New drops.<br/><i>On repeat.</i></h2>
+            <p>Switch regions in the top bar or jump into any genre to explore fresh music releases around the world.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="light-button" id="latest-button">Refresh new releases <span data-icon="arrow-up-right"></span></button>
+              <button class="primary-button" data-go="genres">Explore by genre <span data-icon="disc"></span></button>
+            </div>
+          </div>
+          <div class="feature-squares">
+            <div class="square square-a">NEW<br/>WAVE</div>
+            <div class="square square-b">FRESH<br/>FINDS</div>
+            <div class="square square-c">VOL.<br/>02</div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow">QUICK GENRE PICKS</div><h2>Browse by genre</h2></div>
+            <button class="text-link" data-go="genres">All 14 genres <span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="genre-pill-strip" id="discover-genre-pills"></div>
+        </div>
+        <div class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow">FRESH RELEASES & PICKS</div><h2>New music wave</h2><p class="section-desc">Curated new releases pulled via InnerTube Music.</p></div>
+            <button class="text-link" id="refresh-latest">Refresh <span data-icon="refresh"></span></button>
+          </div>
+          <div id="latest-tracks" class="track-list-wrap"><div class="loading-state"><span class="loader"></span>Loading latest releases…</div></div>
+        </div>
+        <div class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow" id="discover-popular-eyebrow">LIVE MUSIC CHART</div><h2>Trending charts</h2></div>
+            <button class="text-link" id="refresh-popular">Refresh <span data-icon="refresh"></span></button>
+          </div>
+          <div id="discover-popular" class="track-grid"><div class="loading-state"><span class="loader"></span>Finding popular tracks…</div></div>
+        </div>
+      </section>
+
+      <section id="page-search" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">INNERTUBE GLOBAL CATALOG + JAMENDO</div>
+          <h1>Search <em>anything.</em></h1>
+          <p class="subheading">Search any song, artist, remix, or album worldwide — plays directly with zero ads.</p>
+        </div>
+        <form id="search-form" class="search-panel">
+          <span data-icon="search"></span>
+          <input id="search-input" type="search" placeholder="Try an artist, song, album, anime OST, or ‘late night chill’…" autocomplete="off" />
+          <button class="primary-button" type="submit">Search</button>
+        </form>
+        <div class="search-toolbar">
+          <div class="filter-pills" id="search-filters" role="group" aria-label="Search filter">
+            <button type="button" class="filter-pill active" data-filter="songs">Songs (Audio)</button>
+            <button type="button" class="filter-pill" data-filter="videos">Music Videos</button>
+            <button type="button" class="filter-pill" data-filter="all">All Sources</button>
+          </div>
+          <div class="search-suggestions">
+            <span>Try:</span>
+            <button type="button" data-query="Hindia Evaluasi">Hindia</button>
+            <button type="button" data-query="dream pop">dream pop</button>
+            <button type="button" data-query="lofi beats">lofi beats</button>
+            <button type="button" data-query="city pop japan">city pop</button>
+            <button type="button" data-query="jazz night">jazz night</button>
+          </div>
+        </div>
+        <div class="section-block search-results-block">
+          <div class="section-heading">
+            <div><div class="eyebrow" id="search-eyebrow">EXPLORE THE CATALOG</div><h2 id="search-title">Search results</h2></div>
+            <span id="search-count" class="result-count"></span>
+          </div>
+          <div id="search-results" class="track-list-wrap">
+            <div class="empty-state">
+              <div class="empty-orb">⌕</div>
+              <h3>What are you in the mood for?</h3>
+              <p>Type any song or artist above to stream instantly without ads.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-moods" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">MUSIC MEETS MOMENT</div>
+          <h1>Choose your <em>mood.</em></h1>
+          <p class="subheading">Pilih suasana hati yang paling menggambarkan perasaanmu. Kami akan mencarikan musik dengan nuansa yang sesuai.</p>
+          <p class="section-desc mood-disclaimer">Ini hanya pilihan suasana hati untuk menemukan musik, bukan penilaian atau diagnosis kesehatan.</p>
+        </div>
+        <div class="mood-feature-grid" id="mood-feature-grid"></div>
+        <div class="section-block mood-results-block">
+          <div class="section-heading">
+            <div><div class="eyebrow" id="mood-result-eyebrow">YOUR SOUNDTRACK</div><h2 id="mood-result-title">Pick a mood to begin</h2><p class="section-desc" id="mood-result-desc">We'll find sounds that fit the feeling.</p></div>
+            <span class="result-count" id="mood-result-count"></span>
+          </div>
+          <div id="mood-results" class="track-grid">
+            <div class="empty-state compact"><div class="empty-orb">♫</div><h3>Your mood, your mix.</h3><p>Choose one of the moods above to discover music.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-genres" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">EXPLORE BY SOUND & STYLE</div>
+          <h1>Browse <em>genres.</em></h1>
+          <p class="subheading">Pilih genre favoritmu untuk menemukan lagu-lagu pilihan bebas iklan dari katalog global.</p>
+        </div>
+        <div class="genre-grid" id="genre-grid"></div>
+        <div class="section-block genre-results-block">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow" id="genre-result-eyebrow">GENRE SELECTION</div>
+              <h2 id="genre-result-title">Pick a genre above</h2>
+              <p class="section-desc" id="genre-result-desc">Klik salah satu kartu genre untuk memutar dan menjelajahi lagunya.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="result-count" id="genre-result-count"></span>
+              <button type="button" class="primary-button" id="play-genre-all" hidden>Play all <span data-icon="play"></span></button>
+              <button type="button" class="light-button" id="shuffle-genre-all" hidden>Shuffle <span data-icon="shuffle"></span></button>
+            </div>
+          </div>
+          <div id="genre-results" class="track-list-wrap">
+            <div class="empty-state compact"><div class="empty-orb">◉</div><h3>Explore any genre.</h3><p>Select Pop, Lo-Fi, R&B, Rock, Jazz, K-Pop, Indie, or others above.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-library" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
+          <h1>Your <em>library.</em></h1>
+          <p class="subheading">Liked Songs, custom playlists, and Spotify / YouTube Music playlist sync in one place.</p>
+        </div>
+        <div class="library-header-bar">
+          <div class="library-tabs">
+            <button class="library-tab active" data-library="favorites">Liked Songs <span id="liked-count">0</span></button>
+            <button class="library-tab" data-library="playlists">Playlists <span id="playlist-count">1</span></button>
+            <button class="library-tab" data-library="recent">Recently played</button>
+          </div>
+          <div class="library-actions-bar">
+            <button type="button" class="light-button" id="library-import-export-btn">⇅ Import / Export</button>
+            <button type="button" class="primary-button" id="library-create-playlist-btn">+ New Playlist</button>
+          </div>
+        </div>
+        <div id="library-content" class="track-list-wrap">
+          <div class="empty-state"><div class="empty-orb">♡</div><h3>Your library starts here.</h3><p>Save a track you love and it will show up here.</p></div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <div class="footer-brand">mood<span>to</span>music</div>
+        <div class="footer-note">A soundspace for every version of you.</div>
+        <div class="footer-provider">Powered by InnerTube Ad-Free Audio · Spotify & YouTube Music Playlist Sync.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Add Track to Playlist Modal -->
+  <div id="playlist-modal" class="modal-backdrop" aria-hidden="true" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="playlist-modal-title">
+      <div class="drawer-head">
+        <div><div class="eyebrow">SAVE TO PLAYLIST</div><h3 id="playlist-modal-title">Add to playlist</h3></div>
+        <button type="button" class="circle-icon" id="close-playlist-modal" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div id="playlist-modal-track-info" class="modal-track-preview"></div>
+      <form id="quick-create-playlist-form" class="modal-create-row">
+        <input id="quick-playlist-name" type="text" placeholder="New playlist name…" maxlength="60" autocomplete="off" />
+        <button type="submit" class="primary-button">Create & Add</button>
+      </form>
+      <div id="playlist-modal-list" class="modal-playlist-list"></div>
+    </div>
+  </div>
+
+  <!-- Search & Add Songs Inside Playlist Modal -->
+  <div id="add-songs-modal" class="modal-backdrop" aria-hidden="true" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="add-songs-modal-title">
+      <div class="drawer-head">
+        <div><div class="eyebrow">EXPAND YOUR PLAYLIST</div><h3 id="add-songs-modal-title">Add songs to playlist</h3></div>
+        <button type="button" class="circle-icon" id="close-add-songs-modal" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <form id="add-songs-search-form" class="modal-create-row">
+        <input id="add-songs-search-input" type="search" placeholder="Search song or artist to add…" autocomplete="off" />
+        <button type="submit" class="primary-button">Search</button>
+      </form>
+      <div id="add-songs-results" class="modal-songs-list">
+        <div class="empty-side">Search any song above or pick from your recent tracks below.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import & Export Playlist Modal (Spotify / YouTube Music / CSV / JSON) -->
+  <div id="sync-modal" class="modal-backdrop" aria-hidden="true" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <div class="drawer-head">
+        <div><div class="eyebrow">SPOTIFY · YOUTUBE MUSIC · BACKUP</div><h3 id="sync-modal-title">Import & Export Playlists</h3></div>
+        <button type="button" class="circle-icon" id="close-sync-modal" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="sync-tabs">
+        <button type="button" class="filter-pill active" data-sync-tab="import">Import Playlist</button>
+        <button type="button" class="filter-pill" data-sync-tab="export">Export Playlist</button>
+      </div>
+
+      <!-- Import Tab -->
+      <div id="sync-panel-import" class="sync-panel">
+        <div class="sync-section">
+          <label class="sync-label">1. Import dari Link Spotify atau YouTube / YouTube Music</label>
+          <p class="sync-hint">Tempel link playlist publik dari <strong>Spotify</strong> (<code>open.spotify.com/playlist/...</code>) atau <strong>YouTube / YT Music</strong> (<code>...playlist?list=...</code>).</p>
+          <form id="import-url-form" class="modal-create-row">
+            <input id="import-playlist-url" type="url" placeholder="https://open.spotify.com/playlist/... atau https://music.youtube.com/playlist?list=..." required autocomplete="off" />
+            <button type="submit" class="primary-button" id="import-url-submit">Import Link</button>
+          </form>
+        </div>
+
+        <div class="sync-section">
+          <label class="sync-label">2. Import dari Daftar Lagu (Teks / CSV Spotify / JSON Backup)</label>
+          <p class="sync-hint">Unggah file <code>.json</code> / <code>.csv</code> atau tempel daftar lagu dengan format <code>Artis - Judul Lagu</code> (1 lagu per baris).</p>
+          <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <input id="import-custom-name" type="text" class="sync-input" placeholder="Nama playlist baru (opsional)…" />
+            <label class="light-button" style="cursor:pointer">
+              Pilih File (.json / .csv / .txt)
+              <input id="import-file-input" type="file" accept=".json,.csv,.txt" hidden />
+            </label>
+          </div>
+          <textarea id="import-text-area" class="sync-textarea" rows="4" placeholder="Contoh:
+Hindia - Evaluasi
+Tulus - Hati-Hati di Jalan
+NIKI - Lowkey"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button type="button" class="primary-button" id="import-text-submit">Proses & Buat Playlist</button>
+          </div>
+        </div>
+        <div id="import-status-box" class="sync-status" hidden></div>
+      </div>
+
+      <!-- Export Tab -->
+      <div id="sync-panel-export" class="sync-panel" hidden>
+        <div class="sync-section">
+          <label class="sync-label">Pilih Koleksi yang Ingin Diekspor</label>
+          <select id="export-source-select" class="sync-select"></select>
+        </div>
+
+        <div class="export-grid">
+          <div class="export-card">
+            <strong>▶ Buka & Simpan di YouTube Music</strong>
+            <small>Membuka seluruh lagu langsung sebagai antrean/playlist di YouTube Music agar bisa langsung disimpan ke akun YT Music kamu.</small>
+            <button type="button" class="primary-button" id="export-ytmusic-btn">Buka di YouTube Music ↗</button>
+          </div>
+
+          <div class="export-card">
+            <strong>⇄ Export ke Spotify / TuneMyMusic (CSV & Teks)</strong>
+            <small>Unduh file <code>.csv</code> atau salin daftar <code>Artis - Judul</code> untuk diimpor langsung ke Spotify via TuneMyMusic / Soundiiz.</small>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="light-button" id="export-csv-btn">Download .CSV</button>
+              <button type="button" class="light-button" id="export-copy-btn">Copy Tracklist</button>
+            </div>
+          </div>
+
+          <div class="export-card">
+            <strong>💾 Backup Penuh Mood-to-Music (.JSON)</strong>
+            <small>Simpan seluruh playlist dan Liked Songs profil ini ke file JSON untuk dipindahkan ke perangkat atau browser lain.</small>
+            <button type="button" class="light-button" id="export-json-btn">Download Backup .JSON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Profile Switcher Modal -->
+  <div id="profile-modal" class="modal-backdrop" aria-hidden="true" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <div class="drawer-head">
+        <div><div class="eyebrow">LOCAL PROFILES · ZERO SERVER LOAD</div><h3 id="profile-modal-title">Switch or Create Profile</h3></div>
+        <button type="button" class="circle-icon" id="close-profile-modal" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <p class="sync-hint">Setiap profil menyimpan Liked Songs, Playlist, dan Riwayat putarnya sendiri secara terpisah di browser ini.</p>
+      <form id="create-profile-form" class="modal-create-row">
+        <input id="new-profile-name" type="text" placeholder="Nama profil baru (mis. Kerja, Santai)…" maxlength="40" required autocomplete="off" />
+        <button type="submit" class="primary-button">Buat Profil</button>
+      </form>
+      <div id="profile-list" class="modal-playlist-list"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08)">
+        <small style="color:#8fa3bc">Ingin pindah perangkat?</small>
+        <button type="button" class="mini-pill-btn" id="profile-open-sync-btn">Backup / Restore JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lyrics Drawer -->
+  <div id="lyrics-drawer" class="lyrics-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div><div class="eyebrow" id="lyrics-source">LYRICS</div><h3 id="lyrics-track-title">No track playing</h3></div>
+      <button class="circle-icon" id="close-lyrics" aria-label="Close lyrics"><span data-icon="x"></span></button>
+    </div>
+    <div id="lyrics-body" class="lyrics-body">
+      <div class="empty-side">Play a track to view synced lyrics.</div>
+    </div>
+  </div>
+
+  <!-- Queue Drawer -->
+  <div id="queue-drawer" class="queue-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div><div class="eyebrow">UP NEXT</div><h3>Your queue</h3></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="mini-pill-btn" id="radio-seed-button" title="Add similar tracks based on current song">+ Similar Radio</button>
+        <button class="circle-icon" id="close-queue" aria-label="Close queue"><span data-icon="x"></span></button>
+      </div>
+    </div>
+    <div id="queue-list" class="queue-list"></div>
+  </div>
+
+  <!-- Draggable & Minimizable Floating Video / Fallback Player Dock -->
+  <section id="youtube-dock" class="youtube-dock" aria-label="Floating video player" aria-hidden="true" hidden>
+    <div class="youtube-dock-head" id="youtube-dock-drag-handle" title="Tarik untuk memindahkan posisi player">
+      <div class="youtube-dock-now">
+        <span class="youtube-live-dot"></span>
+        <div style="min-width:0">
+          <strong>VIDEO PLAYER · DRAG</strong>
+          <small><span id="youtube-dock-title">Choose a video</span> · <span id="youtube-dock-artist">—</span></small>
+        </div>
+      </div>
+      <div class="youtube-dock-btns">
+        <button type="button" id="yt-dock-reset" class="youtube-dock-close" title="Reset posisi ke kanan bawah">⌖</button>
+        <button type="button" id="yt-dock-minimize" class="youtube-dock-close" title="Minimize / Expand player">—</button>
+        <button type="button" id="yt-dock-close" class="youtube-dock-close" aria-label="Close video dock" title="Tutup jendela video">×</button>
+      </div>
+    </div>
+    <div id="youtube-player-host" class="youtube-player-host"><div id="youtube-player" class="youtube-player-placeholder">Video player</div></div>
+    <div class="youtube-dock-foot">Tarik header untuk geser posisi · Klik — untuk minimize</div>
+  </section>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <footer class="player-bar">
+    <audio id="audio-element" preload="auto"></audio>
+    <div class="now-playing">
+      <div class="now-cover" id="now-cover"><span>♪</span></div>
+      <div class="now-meta">
+        <strong id="now-title">Choose a track</strong>
+        <span id="now-artist">Your next favorite is waiting</span>
+      </div>
+      <button class="player-like" id="player-like" aria-label="Like track" title="Save to Liked Songs"><span data-icon="heart"></span></button>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="control-button" id="shuffle-button" aria-label="Shuffle" title="Shuffle"><span data-icon="shuffle"></span></button>
+        <button class="control-button" id="previous-button" aria-label="Previous track" title="Previous"><span data-icon="skip-back"></span></button>
+        <button class="play-button" id="play-button" aria-label="Play"><span data-icon="play"></span></button>
+        <button class="control-button" id="next-button" aria-label="Next track" title="Next"><span data-icon="skip-forward"></span></button>
+        <button class="control-button" id="repeat-button" aria-label="Repeat off" title="Repeat off"><span data-icon="repeat"></span><i class="repeat-indicator"></i></button>
+      </div>
+      <div class="progress-row">
+        <span id="current-time">0:00</span>
+        <input id="seek-slider" type="range" min="0" max="1000" value="0" aria-label="Seek track" />
+        <span id="total-time">0:00</span>
+      </div>
+    </div>
+    <div class="player-extras">
+      <button class="control-button" id="video-dock-toggle" aria-label="Floating video player" title="Toggle Floating Video Player"><span data-icon="tv"></span></button>
+      <button class="control-button" id="radio-button" aria-label="Discover similar radio" title="Discover similar songs (Infinite Radio)"><span data-icon="radio"></span></button>
+      <button class="control-button" id="lyrics-button" aria-label="Lyrics" title="Synced Lyrics"><span data-icon="mic"></span></button>
+      <button class="control-button queue-toggle" id="queue-button" aria-label="Open queue" title="Queue"><span data-icon="list-music"></span></button>
+      <button class="control-button volume-step" id="volume-down-button" aria-label="Volume down" title="Volume down"><span data-icon="volume-down"></span></button>
+      <button class="control-button" id="mute-button" aria-label="Mute" title="Mute"><span data-icon="volume-2"></span></button>
+      <input id="volume-slider" type="range" min="0" max="100" value="75" aria-label="Volume" />
+      <button class="control-button volume-step" id="volume-up-button" aria-label="Volume up" title="Volume up"><span data-icon="volume-up"></span></button>
+      <span class="volume-value" id="volume-value">75</span>
+    </div>
+  </footer>
+  <script src="/src/app.js" defer></script>
+</body>
+</html>

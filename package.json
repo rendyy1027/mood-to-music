@@ -1,0 +1,21 @@
+{
+  "name": "mood-to-music-platform",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Mood to Music — Ad-free InnerTube music discovery, global charts, synced lyrics, and Jamendo streams",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check src/app.js",
+    "setup:jamendo": "powershell -NoProfile -ExecutionPolicy Bypass -File ./configure-jamendo.ps1",
+    "setup:youtube": "powershell -NoProfile -ExecutionPolicy Bypass -File ./configure-youtube.ps1",
+    "test:mock": "node test/mock-smoke.mjs"
+  },
+  "dependencies": {
+    "youtubei.js": "^13.4.0"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
